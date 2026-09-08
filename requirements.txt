@@ -1,0 +1,7 @@
+numpy
+pandas
+streamlit
+fastapi
+uvicorn[standard]
+scikit-learn==1.9.0
+pydantic

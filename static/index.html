@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name = "viewport" content = "width=device-width , initial-scale=1.0">
+    <title>Student Exam Score Predictor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="app">
+    <header>
+        <h1>Student Exam Score Predictor</h1>
+        <h2>Enter a student's details to get an instant exam score estimate</h2>
+    </header>
+
+    <main>
+        <form id="prediction-form">
+
+            <!-- Numerical Columns-->
+
+            <div class="form-group">
+                <label for="Hours_Studied">Hours Studied per week <span class="value-badge" id="Hours_Studied_val">20</span></label>
+                <input type="range" id="Hours_Studied" name="Hours_Studied" min="1" max="44" value="20">
+                <div class="range-limits"><span>1</span><span>44</span></div>
+            </div>
+
+            <div class="form-group">
+                <label for="Attendance">Attendance (%) <span class="value-badge" id="Attendance_val">80</span></label>
+                <input type="range" id="Attendance" name="Attendance" min="60" max="100" value="80">
+                <div class="range-limits"><span>60</span><span>100</span></div>
+            </div>
+
+            <div class="form-group">
+                <label for="Sleep_Hours">Sleep Hours per night <span class="value-badge" id="Sleep_Hours_val">7</span></label>
+                <input type="range" id="Sleep_Hours" name="Sleep_Hours" min="4" max="10" value="7">
+                <div class="range-limits"><span>4</span><span>10</span></div>
+            </div>
+
+            <div class="form-group">
+                <label for="Previous_Scores">Previous Scores <span class="value-badge" id="Previous_Scores_val">70</span></label>
+                <input type="range" id="Previous_Scores" name="Previous_Scores" min="50" max="100" value="70">
+                <div class="range-limits"><span>50</span><span>100</span></div>
+            </div>
+
+            <div class="form-group">
+                <label for="Tutoring_Sessions">Tutoring Sessions per month <span class="value-badge" id="Tutoring_Sessions_val">1</span></label>
+                <input type="range" id="Tutoring_Sessions" name="Tutoring_Sessions" min="0" max="8" value="1">
+                <div class="range-limits"><span>0</span><span>8</span></div>
+            </div>
+
+            <div class="form-group">
+                <label for="Physical_Activity">Physical Activity (hours/week) <span class="value-badge" id="Physical_Activity_val">3</span></label>
+                <input type="range" id="Physical_Activity" name="Physical_Activity" min="0" max="6" value="3">
+                <div class="range-limits"><span>0</span><span>6</span></div>
+            </div>
+
+            <!--Catagorical Columns-->
+
+            <div class="form-group">
+                <label for="Parental_Involvement">Parental Involvement</label>
+                <select id="Parental_Involvement" name="Parental_Involvement">
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Access_to_Resources">Access to Resources</label>
+                <select id="Access_to_Resources" name="Access_to_Resources">
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Extracurricular_Activities">Extracurricular Activities</label>
+                <select id="Extracurricular_Activities" name="Extracurricular_Activities">
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Motivation_Level">Motivation Level</label>
+                <select id="Motivation_Level" name="Motivation_Level">
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Internet_Access">Internet Access</label>
+                <select id="Internet_Access" name="Internet_Access">
+                    <option value="Yes" selected>Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Family_Income">Family Income</label>
+                <select id="Family_Income" name="Family_Income">
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Teacher_Quality">Teacher Quality</label>
+                <select id="Teacher_Quality" name="Teacher_Quality">
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="School_Type">School Type</label>
+                <select id="School_Type" name="School_Type">
+                    <option value="Public" selected>Public</option>
+                    <option value="Private">Private</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Peer_Influence">Peer Influence</label>
+                <select id="Peer_Influence" name="Peer_Influence">
+                    <option value="Positive">Positive</option>
+                    <option value="Neutral" selected>Neutral</option>
+                    <option value="Negative">Negative</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Learning_Disabilities">Learning Disabilities</label>
+                <select id="Learning_Disabilities" name="Learning_Disabilities">
+                    <option value="No" selected>No</option>
+                    <option value="Yes">Yes</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Parental_Education_Level">Parental Education Level</label>
+                <select id="Parental_Education_Level" name="Parental_Education_Level">
+                    <option value="High School">High School</option>
+                    <option value="College" selected>College</option>
+                    <option value="Postgraduate">Postgraduate</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Distance_from_Home">Distance from Home</label>
+                <select id="Distance_from_Home" name="Distance_from_Home">
+                    <option value="Near" selected>Near</option>
+                    <option value="Moderate">Moderate</option>
+                    <option value="Far">Far</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Gender">Gender</label>
+                <select id="Gender" name="Gender">
+                    <option value="Male" selected>Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+
+            <button type="submit" id="predict-btn">Predict Exam Score</button>
+
+        </form>
+
+        <div id="result-box">
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script> <!-- For JAVASCRIPT-->
+
+</body>
+</html>
